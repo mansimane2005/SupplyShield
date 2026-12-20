@@ -4,12 +4,7 @@ import {
   fetchPurchaseOrders,
   updatePurchaseOrderStatus,
 } from '../services/purchaseOrderService.js';
-
-const currencyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  minimumFractionDigits: 2,
-});
+import { formatCurrency } from '../utils/currency.js';
 
 const STATUS_BADGES = {
   PENDING: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
@@ -257,10 +252,10 @@ export default function PurchaseOrdersPage() {
                         {order.quantity}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5 text-right text-slate-300">
-                        {currencyFormatter.format(order.unitPrice)}
+                        {formatCurrency(order.unitPrice)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5 text-right font-semibold text-white">
-                        {currencyFormatter.format(order.totalAmount)}
+                        {formatCurrency(order.totalAmount)}
                       </td>
                       <td className="whitespace-nowrap px-4 py-3.5 text-xs text-slate-300">
                         {order.expectedDeliveryDate

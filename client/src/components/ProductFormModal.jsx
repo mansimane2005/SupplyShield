@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { CURRENCY_SYMBOL } from '../utils/currency.js';
 
 const INITIAL_FORM = {
   productName: '',
@@ -359,7 +360,7 @@ export default function ProductFormModal({
 
             <div className="space-y-1.5">
               <label htmlFor="unitPrice" className="block text-sm font-medium text-slate-300">
-                Unit Price ($)
+                Unit Price ({CURRENCY_SYMBOL})
               </label>
               <input
                 id="unitPrice"

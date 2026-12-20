@@ -1,8 +1,4 @@
-const currencyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  minimumFractionDigits: 2,
-});
+import { formatCurrency } from '../utils/currency.js';
 
 const getStockBadge = (currentStock, minimumStock) => {
   if (currentStock === 0) {
@@ -137,7 +133,7 @@ export default function ProductTable({
                     {product.averageDailyDemand}
                   </td>
                   <td className="whitespace-nowrap px-4 py-4 text-right font-medium text-slate-200">
-                    {currencyFormatter.format(product.unitPrice ?? 0)}
+                    {formatCurrency(product.unitPrice ?? 0)}
                   </td>
                   <td className="whitespace-nowrap px-4 py-4">
                     <span

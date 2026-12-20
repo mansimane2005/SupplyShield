@@ -1,12 +1,7 @@
 import { useEffect, useState } from 'react';
 import RiskBadge from './RiskBadge.jsx';
 import { fetchRiskByProductId } from '../services/riskService.js';
-
-const currencyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  minimumFractionDigits: 2,
-});
+import { formatCurrency } from '../utils/currency.js';
 
 export default function RiskDetailModal({ productId, onClose }) {
   const [detail, setDetail] = useState(null);
@@ -144,7 +139,7 @@ export default function RiskDetailModal({ productId, onClose }) {
                     Unit Price
                   </p>
                   <p className="mt-1 text-lg font-semibold text-white">
-                    {currencyFormatter.format(detail.unitPrice)}
+                    {formatCurrency(detail.unitPrice)}
                   </p>
                 </div>
               </div>
@@ -250,7 +245,7 @@ export default function RiskDetailModal({ productId, onClose }) {
                   <div>
                     <dt className="text-slate-500">Estimated Reorder Value</dt>
                     <dd>
-                      <strong>{currencyFormatter.format(detail.estimatedReorderCost)}</strong>
+                      <strong>{formatCurrency(detail.estimatedReorderCost)}</strong>
                     </dd>
                   </div>
                 </dl>

@@ -2,12 +2,7 @@ import { useEffect, useState } from 'react';
 import { fetchProducts, fetchProductById } from '../services/productService.js';
 import { fetchSuppliers } from '../services/supplierService.js';
 import { createPurchaseOrder } from '../services/purchaseOrderService.js';
-
-const currencyFormatter = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-  minimumFractionDigits: 2,
-});
+import { formatCurrency } from '../utils/currency.js';
 
 export default function PurchaseOrderModal({
   isOpen,
@@ -336,7 +331,7 @@ export default function PurchaseOrderModal({
                   <div className="rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-sm text-slate-200">
                     {loadingPrice
                       ? 'Fetching live price...'
-                      : currencyFormatter.format(unitPrice)}
+                      : formatCurrency(unitPrice)}
                   </div>
                   <p className="text-[11px] text-slate-500">
                     Authoritative price from MongoDB product record
@@ -347,15 +342,15 @@ export default function PurchaseOrderModal({
               {/* Totals Summary */}
               <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4 space-y-2 text-sm">
                 <div className="flex items-center justify-between text-slate-400">
-                  <span>Subtotal ({validQty} × {currencyFormatter.format(unitPrice)})</span>
+                  <span>Subtotal ({validQty} × {formatCurrency(unitPrice)})</span>
                   <span className="font-medium text-slate-200">
-                    {currencyFormatter.format(subtotal)}
+                    {formatCurrency(subtotal)}
                   </span>
                 </div>
                 <div className="flex items-center justify-between border-t border-slate-800 pt-2 text-base font-semibold text-white">
                   <span>Total Amount</span>
                   <span className="text-indigo-300">
-                    {currencyFormatter.format(totalAmount)}
+                    {formatCurrency(totalAmount)}
                   </span>
                 </div>
               </div>
@@ -419,7 +414,7 @@ export default function PurchaseOrderModal({
                   I confirm creating this purchase order for{' '}
                   <strong className="text-white">{validQty} unit(s)</strong> totaling{' '}
                   <strong className="text-white">
-                    {currencyFormatter.format(totalAmount)}
+                    {formatCurrency(totalAmount)}
                   </strong>.
                 </span>
               </label>
