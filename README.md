@@ -193,11 +193,22 @@ Suggested screenshots:
 ![Overview](image.png)
 
 - Inventory Management
+![alt text](image-1.png)
+
 - Supplier Management
+![alt text](image-2.png)
+
 - Risk Intelligence
+![alt text](image-3.png)  
+
 - Reorder Recommendations
+![alt text](image-4.png)
+
 - Purchase Order Management
+![alt text](image-5.png)
+
 - Alerts and Notifications
+![alt text](image-6.png)
 
 ## 8. AI-Assisted Development Experience
 
